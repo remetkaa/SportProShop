@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход - SportPro</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%233498db'/><circle cx='35' cy='50' r='15' fill='white'/><circle cx='65' cy='50' r='15' fill='white'/><rect x='35' y='45' width='30' height='10' fill='white' rx='3'/><text x='50' y='80' text-anchor='middle' fill='white' font-family='Arial' font-size='12'>SP</text></svg>" type="image/svg+xml">
+    <style>
+        .auth-container {
+            max-width: 400px;
+            margin: 4rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .auth-header h1 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .btn-auth {
+            width: 100%;
+            padding: 1rem;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .btn-auth:hover {
+            background-color: #2980b9;
+        }
+        
+        .auth-links {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+        
+        .auth-links a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        
+        .auth-links a:hover {
+            text-decoration: underline;
+        }
+        
+        .demo-info {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .demo-info h4 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-dumbbell"></i>
+                <span>SportPro</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="products.html">Товары</a></li>
+                <li><a href="reviews.html">Отзывы</a></li>
+                <li><a href="about.html">О нас</a></li>
+                <li><a href="cart.html">Корзина <span id="cart-count">0</span></a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="login.html" class="btn-login">Войти</a>
+                <a href="register.html" class="btn-register">Регистрация</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="auth-container">
+        <div class="auth-header">
+            <h1>Вход в аккаунт</h1>
+            <p>Введите свои данные для входа</p>
+        </div>
+        
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" required placeholder="ваш@email.com">
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Пароль</label>
+                <input type="password" id="password" required placeholder="Ваш пароль">
+            </div>
+            
+            <button type="submit" class="btn-auth">Войти</button>
+            
+            <div class="auth-links">
+                <p>Нет аккаунта? <a href="register.html">Зарегистрироваться</a></p>
+                <p><a href="index.html">Вернуться на главную</a></p>
+            </div>
+        </form>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>SportPro</h3>
+                <p>Мы делаем спорт доступным для всех!</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 SportPro. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+            
+            // Обработка формы входа
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+                
+                // Проверяем существующего пользователя
+                const userData = JSON.parse(localStorage.getItem('userData'));
+                
+                if (userData && userData.email === email && userData.password === password) {
+                    // Успешный вход
+                    localStorage.setItem('isLoggedIn', 'true');
+                    localStorage.setItem('userName', userData.firstName);
+                    localStorage.setItem('userEmail', email);
+                    
+                    alert('Вход выполнен успешно!');
+                    window.location.href = 'index.html';
+                } else {
+                    // Проверяем демо-пользователей
+                    const demoUsers = [
+                        { email: 'admin@test.ru', password: '123456', name: 'Администратор' },
+                        { email: 'user@test.ru', password: '123456', name: 'Тестовый Пользователь' }
+                    ];
+                    
+                    const demoUser = demoUsers.find(user => user.email === email && user.password === password);
+                    
+                    if (demoUser) {
+                        localStorage.setItem('isLoggedIn', 'true');
+                        localStorage.setItem('userName', demoUser.name);
+                        localStorage.setItem('userEmail', email);
+                        
+                        alert('Вход выполнен успешно! (демо-аккаунт)');
+                        window.location.href = 'index.html';
+                    } else {
+                        alert('Неверный email или пароль. Для демо используйте:\nEmail: user@test.ru\nПароль: 123456');
+                    }
+                }
+            });
+        });
+        
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const count = cart.reduce((total, item) => total + item.quantity, 0);
+            const cartCountElement = document.getElementById('cart-count');
+            if (cartCountElement) {
+                cartCountElement.textContent = count;
+            }
+        }
+    </script>
+</body>
+</html>

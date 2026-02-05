@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportPro - Магазин спортивных товаров</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%233498db'/><circle cx='35' cy='50' r='15' fill='white'/><circle cx='65' cy='50' r='15' fill='white'/><rect x='35' y='45' width='30' height='10' fill='white' rx='3'/><text x='50' y='80' text-anchor='middle' fill='white' font-family='Arial' font-size='12'>SP</text></svg>" type="image/svg+xml">
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-dumbbell"></i>
+                <span>SportPro</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Главная</a></li>
+                <li><a href="products.html">Товары</a></li>
+                <li><a href="reviews.html">Отзывы</a></li>
+                <li><a href="about.html">О нас</a></li>
+                <li><a href="cart.html">Корзина <span id="cart-count">0</span></a></li>
+            </ul>
+            <div class="nav-actions">
+                <!-- Здесь будет меняться в зависимости от авторизации -->
+                <a href="login.html" class="btn-login">Войти</a>
+                <a href="register.html" class="btn-register">Регистрация</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Приветствие для авторизованных пользователей -->
+    <section class="welcome-message" id="welcome-message" style="display: none;">
+        <div style="text-align: center; padding: 1.5rem; margin: 0 5% 2rem; background: linear-gradient(135deg, #e3f2fd, #bbdefb); border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+            <h2 style="color: #1565c0; margin-bottom: 0.5rem;">
+                <i class="fas fa-hand-spock"></i> Добро пожаловать, <span id="user-display-name"></span>!
+            </h2>
+            
+        </div>
+    </section>
+
+    <!-- Герой секция -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Экипируем чемпионов</h1>
+            <p>Качественные спортивные товары для профессионалов и любителей</p>
+            <a href="products.html" class="btn-primary">Перейти к покупкам</a>
+        </div>
+    </section>
+
+    <!-- Категории товаров -->
+    <section class="categories">
+        <h2>Категории товаров</h2>
+        <div class="category-grid">
+            <div class="category-card">
+                <i class="fas fa-futbol"></i>
+                <h3>Футбол</h3>
+                <p>Мячи, бутсы, форма и аксессуары</p>
+            </div>
+            <div class="category-card">
+                <i class="fas fa-basketball-ball"></i>
+                <h3>Баскетбол</h3>
+                <p>Баскетбольные мячи и экипировка</p>
+            </div>
+            <div class="category-card">
+                <i class="fas fa-table-tennis"></i>
+                <h3>Теннис</h3>
+                <p>Ракетки, мячи и аксессуары</p>
+            </div>
+            <div class="category-card">
+                <i class="fas fa-running"></i>
+                <h3>Бег</h3>
+                <p>Кроссовки и аксессуары для бега</p>
+            </div>
+            <div class="category-card">
+                <i class="fas fa-golf-ball"></i>
+                <h3>Гольф</h3>
+                <p>Клюшки, мячи и оборудование</p>
+            </div>
+            <div class="category-card">
+                <i class="fas fa-bicycle"></i>
+                <h3>Велосипеды</h3>
+                <p>Велосипеды и аксессуары</p>
+            </div>
+            <div class="category-card">
+                <i class="fas fa-tshirt"></i>
+                <h3>Одежда</h3>
+                <p>Спортивная одежда и обувь</p>
+            </div>
+            <div class="category-card">
+                <i class="fas fa-dumbbell"></i>
+                <h3>Оборудование</h3>
+                <p>Тренажеры и спортивное оборудование</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Популярные товары -->
+    <section class="featured-products">
+        <h2>Популярные товары</h2>
+        <div class="products-grid" id="featured-products">
+            <!-- Товары будут загружены через JavaScript -->
+        </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section class="featured-products">
+        <h2>Отзывы клиентов</h2>
+        <div class="products-grid" id="featured-reviews">
+            <!-- Отзывы загружаются через JavaScript -->
+        </div>
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="reviews.html" class="btn-primary">
+                <i class="fas fa-comment"></i> Все отзывы
+            </a>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>SportPro</h3>
+                <p>Мы делаем спорт доступным для всех!</p>
+            </div>
+            <div class="footer-section">
+                <h4>Контакты</h4>
+                <p><i class="fas fa-phone"></i> +7 (999) 123-45-67</p>
+                <p><i class="fas fa-envelope"></i> info@sportpro.ru</p>
+            </div>
+            <div class="footer-section">
+                <h4>Соцсети</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-vk"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 SportPro. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        // Показываем приветствие если пользователь авторизован
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = getCurrentUser();
+            
+            if (user.isLoggedIn && user.userName) {
+                const welcomeSection = document.getElementById('welcome-message');
+                const userNameSpan = document.getElementById('user-display-name');
+                
+                if (welcomeSection && userNameSpan) {
+                    welcomeSection.style.display = 'block';
+                    userNameSpan.textContent = user.userName;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
